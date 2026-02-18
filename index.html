@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIYAD AUTO PRESTIGE | Une Signature de Prestige</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700;900&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { 
+            --gold: #B4975A; --blue: #002349; --red: #C8102E;
+            --light: #ffffff; --dark: #0a0a0a; --transition: 0.8s ease-in-out;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Outfit', sans-serif; margin: 0; background: var(--light); color: var(--blue); overflow-x: hidden; transition: background var(--transition); }
+
+        /* NAVIGATION IDENTIQUE GITHUB */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: white; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #eee; }
+        .logo-box { display: flex; align-items: center; gap: 15px; text-decoration: none; }
+        .logo-box img { height: 40px; }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--blue); font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
+        .btn-phone { background: var(--red); color: white !important; padding: 10px 20px; border-radius: 50px; display: flex; align-items: center; gap: 10px; }
+
+        /* HERO SECTION */
+        .hero { height: 70vh; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('hero.jpg.jpeg') center/cover; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white; }
+        .hero h1 { font-family: 'Bodoni Moda', serif; font-size: 5rem; margin: 0; text-transform: uppercase; }
+        .hero p { font-size: 1.2rem; letter-spacing: 5px; color: var(--gold); text-transform: uppercase; margin-top: 10px; }
+
+        /* SECTION QUI SOMMES-NOUS (COPIE CONFORME GITHUB) */
+        .about-container { display: flex; padding: 100px 8%; align-items: center; gap: 50px; background: white; transition: var(--transition); }
+        .about-text { flex: 1; }
+        .about-text h2 { font-family: 'Bodoni Moda', serif; font-size: 4rem; line-height: 1.1; margin-bottom: 40px; }
+        .about-text p { font-size: 1.1rem; line-height: 1.8; color: #555; max-width: 500px; margin-bottom: 20px; }
+        .about-image { flex: 1; position: relative; }
+        .about-image img { width: 100%; border-radius: 0; }
+        .about-image::after { content: ''; position: absolute; top: 20px; right: -20px; bottom: -20px; left: 20px; border: 15px solid var(--gold); z-index: -1; border-radius: 20px 0 20px 0; }
+
+        /* TITRES DE SECTIONS */
+        .section-header { text-align: center; padding: 80px 0 40px; }
+        .section-header h2 { font-family: 'Bodoni Moda', serif; font-size: 3rem; margin: 0; }
+        .section-header .line { width: 60px; height: 3px; background: var(--red); margin: 20px auto; }
+
+        /* GRILLE DE VOITURES CENTRÉES */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; padding: 0 8% 100px; max-width: 1400px; margin: 0 auto; }
+        .card { background: white; transition: 0.4s; cursor: pointer; text-align: center; border: 1px solid #f0f0f0; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .card img { width: 100%; height: 250px; object-fit: cover; }
+        .card-info { padding: 30px; }
+        .card-info h3 { font-family: 'Bodoni Moda', serif; font-size: 1.6rem; margin: 0; }
+        .card-info .price { color: var(--red); font-weight: 700; margin-top: 10px; display: block; }
+
+        /* MODE VINTAGE DARK */
+        .vintage-active { background: var(--dark) !important; color: white !important; }
+        .vintage-active .about-container, .vintage-active .card { background: #111; color: white; border-color: #222; }
+        .vintage-active .about-text p, .vintage-active .section-header h2 { color: white; }
+        .vintage-active .price { color: var(--gold); }
+
+        /* CALENDRIER MODAL */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
+        .modal-content { background: white; color: var(--blue); padding: 40px; border-radius: 15px; width: 100%; max-width: 400px; text-align: center; }
+        .modal input { width: 100%; padding: 15px; margin: 20px 0; border: 1px solid #ddd; font-family: inherit; }
+        .btn-confirm { background: #25D366; color: white; border: none; padding: 15px 30px; width: 100%; font-weight: 700; cursor: pointer; border-radius: 5px; }
+
+        /* ECRAN D'ENTREE */
+        #entry { position: fixed; inset: 0; background: #000; z-index: 3000; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; cursor: pointer; }
+        
+        footer { background: #000; color: white; padding: 60px 8%; text-align: center; border-top: 5px solid var(--gold); }
+    </style>
+</head>
+<body>
+
+<div id="entry" onclick="startExperience()">
+    <img src="logo.png" style="height: 60px; margin-bottom: 20px;">
+    <h2 style="font-family: 'Bodoni Moda'; letter-spacing: 5px;">ACTIVER L'EXPÉRIENCE</h2>
+    <p style="opacity: 0.5;">CLIQUEZ POUR ENTRER</p>
+</div>
+
+<div id="player-jazz" style="display:none"></div>
+<div id="player-asmahan" style="display:none"></div>
+
+<nav>
+    <a href="#" class="logo-box">
+        <div style="font-family: 'Bodoni Moda'; font-weight: 900; font-size: 1.5rem;">RIYAD AUTO <span style="color:var(--red); font-size: 0.7rem; display: block; letter-spacing: 2px;">PRESTIGE</span></div>
+    </a>
+    <div class="nav-links">
+        <a href="#about">Agence</a>
+        <a href="#modern">Luxe Moderne</a>
+        <a href="#heritage">Héritage</a>
+        <a href="tel:0628875855" class="btn-phone"><i class="fas fa-phone"></i> 06 28 87 58 55</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>L'ÉLITE À RABAT</h1>
+    <p>Conciergerie & Location de Luxe</p>
+</section>
+
+<section id="about" class="about-container">
+    <div class="about-text">
+        <h2>Une Signature de Prestige</h2>
+        <p>Basée au cœur de Hay Riad à Rabat, <strong>Riyad Auto Prestige</strong> redéfinit les standards de la location automobile de luxe au Maroc.</p>
+        <p>Que vous recherchiez la puissance d'une Mustang ou le charme d'une Mercedes vintage pour votre mariage, nous offrons une flotte d'exception.</p>
+    </div>
+    <div class="about-image">
+        <img src="vieux-chauffeur.jpg.png" alt="Prestige">
+    </div>
+</section>
+
+<section id="modern">
+    <div class="section-header">
+        <h2>LUXE MODERNE</h2>
+        <div class="line"></div>
+    </div>
+    <div class="grid">
+        <div class="card" onclick="book('Skoda Octavia 2024')">
+            <img src="skoda.jpg.jpeg">
+            <div class="card-info"><h3>Skoda Octavia 2024</h3><span class="price">500 DH / Jour</span></div>
+        </div>
+        <div class="card" onclick="book('Mustang GT V8')">
+            <img src="mustang.jpg.jpeg">
+            <div class="card-info"><h3>Ford Mustang GT V8</h3><span class="price">1200 DH / Jour</span></div>
+        </div>
+        <div class="card" onclick="book('BMW M-Sport')">
+            <img src="bmw.jpg.jpeg">
+            <div class="card-info"><h3>BMW M-Sport</h3><span class="price">900 DH / Jour</span></div>
+        </div>
+    </div>
+</section>
+
+<section id="heritage" style="padding-bottom: 100px;">
+    <div class="section-header">
+        <h2>COLLECTION HÉRITAGE</h2>
+        <div class="line"></div>
+    </div>
+    <div class="grid">
+        <div class="card" onclick="book('Mercedes W140')">
+            <img src="mercedes.jpg.jpg">
+            <div class="card-info"><h3>Mercedes S-Class W140</h3><span class="price">1500 DH / Jour</span></div>
+        </div>
+        <div class="card" onclick="book('Mercedes Vintage')">
+            <img src="mercedes-vintage.jpg.jpg">
+            <div class="card-info"><h3>Mercedes 190 Classique</h3><span class="price">Prestige</span></div>
+        </div>
+        <div class="card" onclick="book('Wedding Special')">
+            <img src="wedding-car.jpg.jpg">
+            <div class="card-info"><h3>Wedding Edition</h3><span class="price">Sur Devis</span></div>
+        </div>
+    </div>
+</section>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <h3 id="modalTitle" style="font-family: 'Bodoni Moda';"></h3>
+        <p>Sélectionnez votre date de début :</p>
+        <input type="date" id="bookDate">
+        <button class="btn-confirm" onclick="sendWA()">RESERVER SUR WHATSAPP</button>
+        <p onclick="closeModal()" style="font-size: 0.8rem; margin-top: 20px; cursor: pointer; opacity: 0.5;">Annuler</p>
+    </div>
+</div>
+
+<footer>
+    <p>Avenue Al Nakhil, Hay Riad, Rabat</p>
+    <p style="color: var(--gold);">riyadautoprestige@gmail.com | 06 28 87 58 55</p>
+</footer>
+
+<script>
+    // Chargement API YouTube
+    var tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    var firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    var jazz, asmahan;
+    function onYouTubeIframeAPIReady() {
+        jazz = new YT.Player('player-jazz', { height: '0', width: '0', videoId: 'nv_2rz5BFDA', playerVars: {'playlist': 'nv_2rz5BFDA', 'loop': 1} });
+        asmahan = new YT.Player('player-asmahan', { height: '0', width: '0', videoId: '2XvG-YFp_mE', playerVars: {'playlist': '2XvG-YFp_mE', 'loop': 1} });
+    }
+
+    function startExperience() {
+        document.getElementById('entry').style.display = 'none';
+        jazz.playVideo();
+    }
+
+    // Changement de musique et mode sombre au scroll
+    window.onscroll = function() {
+        var heritagePos = document.getElementById('heritage').offsetTop;
+        if (window.pageYOffset > heritagePos - 400) {
+            document.body.classList.add('vintage-active');
+            jazz.pauseVideo();
+            asmahan.playVideo();
+        } else {
+            document.body.classList.remove('vintage-active');
+            asmahan.pauseVideo();
+            if (document.getElementById('entry').style.display === 'none') jazz.playVideo();
+        }
+    };
+
+    // Modal & WhatsApp
+    let currentCar = "";
+    function book(car) {
+        currentCar = car;
+        document.getElementById('modalTitle').innerText = car;
+        document.getElementById('modal').style.display = 'flex';
+    }
+    function closeModal() { document.getElementById('modal').style.display = 'none'; }
+    function sendWA() {
+        const date = document.getElementById('bookDate').value;
+        if(!date) return alert("Choisissez une date");
+        window.open(`https://wa.me/212628875855?text=Bonjour, je souhaite réserver la ${currentCar} pour le ${date}.`, '_blank');
+        closeModal();
+    }
+</script>
+</body>
+</html>
